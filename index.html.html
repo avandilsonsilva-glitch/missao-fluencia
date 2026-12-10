@@ -1,0 +1,267 @@
+<!-- ... existing code ... -->
+            <div>
+                <h1 class="text-lg sm:text-2xl font-bold text-yellow-300 leading-tight">Missão Fluência em Leitura</h1>
+                <p class="text-xs text-blue-200 font-semibold flex items-center gap-2">
+                    <span>1º Ano • Rotina Semanal</span>
+                    <span id="cloud-status-badge" class="inline-flex items-center gap-1 bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full text-[11px] border border-slate-700">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Conectando...
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="openTeacherModal()" class="btn-space bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold px-3 sm:px-4 py-2.5 rounded-2xl border border-indigo-400 flex items-center gap-1.5">
+                <span>👩‍🏫</span> <span class="hidden sm:inline">Turma &</span> Professora
+            </button>
+            <button onclick="showMapScreen()" class="btn-space bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs sm:text-sm font-extrabold px-3 sm:px-4 py-2.5 rounded-2xl border border-yellow-200 flex items-center gap-1.5">
+                <span>🗺️</span> Mapa (<span id="total-stars-badge">0</span>⭐)
+            </button>
+        </div>
+    </header>
+
+    <!-- Área Principal Dinâmica -->
+    <main class="max-w-5xl w-full mx-auto my-4 sm:my-6 flex-grow flex flex-col justify-center">
+
+        <!-- TELA 1: INÍCIO E ESCOLHA DE TRILHA -->
+        <section id="screen-home" class="space-y-6 text-center">
+            <div class="bg-blue-950/60 backdrop-blur-md border-2 border-blue-400/30 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-left space-y-3 max-w-xl w-full">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-block bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                                Apoio de casa, sucesso na escola
+                            </span>
+                            <span id="active-class-pill" class="inline-block bg-indigo-500/30 text-indigo-200 border border-indigo-400/40 text-xs font-bold px-3 py-1 rounded-full">
+                                🏫 Turma: 1º Ano A
+                            </span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+                            Olá, pequeno(a) Astronauta! 👨‍🚀📖
+                        </h2>
+                        <p class="text-blue-100 text-sm sm:text-base">
+                            Selecione seu nome na lista da turma, escolha sua <strong>Trilha de Aprendizagem</strong> e conquiste estrelas no Mapa!
+                        </p>
+                        
+                        <!-- Seleção de Estudante Cadastrado ou Digitação Rápida -->
+                        <div class="pt-2 space-y-2">
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <select id="student-select" onchange="handleStudentSelectChange()" class="w-full sm:w-72 px-4 py-3 rounded-2xl bg-slate-900/95 border-2 border-yellow-400/70 text-white font-bold focus:outline-none focus:border-yellow-300">
+                                    <option value="">-- Selecione o(a) Estudante --</option>
+                                </select>
+                                <select id="week-select" class="px-4 py-3 rounded-2xl bg-slate-900/90 border-2 border-blue-400/50 text-yellow-300 font-bold focus:outline-none focus:border-yellow-400">
+                                    <option value="1">Semana 1</option>
+                                    <option value="2">Semana 2</option>
+                                    <option value="3">Semana 3</option>
+                                    <option value="4">Semana 4</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-blue-200 px-1">
+                                <span id="student-level-info">Selecione um aluno para carregar suas estrelas salvas.</span>
+                                <button onclick="openTeacherModal('students')" class="text-yellow-300 hover:underline font-bold">
+                                    + Cadastrar Alunos / Turma
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ilustração SVG Astronauta -->
+<!-- ... existing code ... -->
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-yellow-300">Missão Fluência em Leitura • <span id="map-class-name">Turma</span></span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">🗺️ Meu Mapa de Conquistas</h2>
+                        <p class="text-sm text-blue-200">Astronauta: <strong id="map-student-name" class="text-yellow-300">Estudante</strong> • <span id="map-track-label">Trilha 1</span></p>
+                    </div>
+<!-- ... existing code ... -->
+    <!-- MODAL 2: PAINEL DA PROFESSORA (Turma, Estudantes, Monitoramento e Fichas) -->
+    <div id="modal-teacher" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-indigo-400 rounded-3xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl space-y-5 my-6 max-h-[92vh] overflow-y-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-3">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-yellow-300 flex items-center gap-2">
+                        <span>👩‍🏫</span> Painel da Professora & Mapeamento
+                    </h3>
+                    <p class="text-xs text-slate-400">ID da Conta na Nuvem: <span id="teacher-uid-display" class="font-mono text-indigo-300 select-all">carregando...</span></p>
+                </div>
+                <button onclick="closeModal('modal-teacher')" class="bg-slate-800 hover:bg-slate-700 text-white w-9 h-9 rounded-full font-bold">✕</button>
+            </div>
+
+            <!-- Abas de Navegação do Painel -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
+                <button id="tab-btn-students" onclick="switchTeacherTab('students')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white">
+                    👨‍🎓 Turma & Estudantes
+                </button>
+                <button id="tab-btn-monitoring" onclick="switchTeacherTab('monitoring')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    📊 Tabela de Monitoramento
+                </button>
+                <button id="tab-btn-cards" onclick="switchTeacherTab('cards')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    📄 Fichas da Semana
+                </button>
+            </div>
+
+            <!-- ABA 1: CADASTRO DE TURMA E ESTUDANTES -->
+            <div id="teacher-tab-students" class="space-y-5">
+                <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <h4 class="text-sm font-extrabold text-yellow-300 uppercase">1. Dados da Turma</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 font-bold mb-1">Escola</label>
+                            <input type="text" id="input-school-name" placeholder="Ex: EMEB Santa Sofia" class="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 font-bold mb-1">Turma / Ano</label>
+                            <input type="text" id="input-class-name" placeholder="Ex: 1º Ano A" class="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 font-bold mb-1">Professor(a)</label>
+                            <input type="text" id="input-teacher-name" placeholder="Seu nome" class="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="saveClassProfile()" class="btn-space bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold px-4 py-2 rounded-xl">
+                            💾 Salvar Dados da Turma
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <h4 class="text-sm font-extrabold text-emerald-400 uppercase">2. Cadastrar Novo Estudante</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <input type="text" id="new-student-name" placeholder="Nome completo do(a) estudante..." class="sm:col-span-6 p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold">
+                        <select id="new-student-initial-level" class="sm:col-span-4 p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-yellow-300 text-sm font-bold">
+                            <option value="Pré-Leitor 1">Diagnóstico: Pré-Leitor 1</option>
+                            <option value="Pré-Leitor 2">Diagnóstico: Pré-Leitor 2</option>
+                            <option value="Pré-Leitor 3">Diagnóstico: Pré-Leitor 3</option>
+                            <option value="Pré-Leitor 4">Diagnóstico: Pré-Leitor 4</option>
+                            <option value="Leitor Iniciante">Diagnóstico: Leitor Iniciante</option>
+                            <option value="Leitor Fluente">Diagnóstico: Leitor Fluente</option>
+                        </select>
+                        <button onclick="addNewStudent()" class="sm:col-span-2 btn-space bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm py-2.5 px-3 rounded-xl">
+                            + Adicionar
+                        </button>
+                    </div>
+
+                    <!-- Lista de Estudantes Cadastrados -->
+                    <div class="pt-2">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-400">Estudantes Cadastrados (<span id="students-count-badge">0</span>)</span>
+                        </div>
+                        <div id="students-management-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                            <!-- Gerado via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: TABELA DE MONITORAMENTO DA TURMA (Slide 8 do PDF) -->
+            <div id="teacher-tab-monitoring" class="hidden space-y-4">
+                <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-yellow-300 uppercase">Mapeamento de Fluência Leitora da Turma</h4>
+                            <p class="text-xs text-slate-400">Acompanhe o nível diagnóstico, nível atual e estrelas conquistadas por cada estudante.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">🔴 Sem Evolução</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">🟡 Gradual</span>
+                            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">🔵 Significativa</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🟢 Meta Alcançada</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-700 text-slate-300 bg-slate-900">
+                                    <th class="p-2.5">Estudante</th>
+                                    <th class="p-2.5">Nível Inicial</th>
+                                    <th class="p-2.5">Nível Atual</th>
+                                    <th class="p-2.5 text-center">Estrelas</th>
+                                    <th class="p-2.5 text-center">Evolução</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monitoring-table-body" class="divide-y divide-slate-800">
+                                <!-- Gerado via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3: PERSONALIZAR FICHAS DA SEMANA -->
+            <div id="teacher-tab-cards" class="hidden space-y-4">
+                <p class="text-xs sm:text-sm text-blue-200">
+                    Personalize as palavras, sílabas ou frases da ficha atual para trabalhar o fonema ou texto da semana com sua turma (salvo automaticamente na nuvem).
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-indigo-300 uppercase mb-1">Estação para Editar</label>
+                        <select id="teacher-station-select" onchange="loadStationIntoEditor()" class="w-full p-3 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold">
+                            <!-- Preenchido via JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-indigo-300 uppercase mb-1">Meta de Tempo (segundos)</label>
+                        <input type="number" id="teacher-time-input" value="30" min="5" max="300" class="w-full p-3 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-indigo-300 uppercase mb-1">
+                        Itens da Ficha (separe palavras/sílabas por vírgula, ou digite um texto curto)
+                    </label>
+                    <textarea id="teacher-items-input" rows="4" class="w-full p-3 rounded-xl bg-slate-800 border border-slate-600 text-white font-semibold text-base" placeholder="Ex: BOLA, FOCA, GATO, SAPO, PATO, LUA"></textarea>
+                </div>
+
+                <div class="flex flex-wrap justify-end gap-3 pt-2">
+                    <button onclick="resetDefaultCards()" class="btn-space bg-slate-700 hover:bg-slate-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl">
+                        Restaurar Padrão
+                    </button>
+                    <button onclick="saveTeacherEdits()" class="btn-space bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold px-5 py-2.5 rounded-xl">
+                        💾 Salvar Ficha na Nuvem
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Exclusão (Substitui confirm()) -->
+    <div id="modal-confirm-delete" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-rose-500 rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+            <div class="text-4xl">⚠️</div>
+            <h4 class="text-lg font-bold text-white">Remover Estudante?</h4>
+            <p id="confirm-delete-text" class="text-sm text-slate-300">Deseja remover este estudante da lista da turma?</p>
+            <div class="flex justify-center gap-3 pt-2">
+                <button onclick="closeModal('modal-confirm-delete')" class="px-4 py-2 rounded-xl bg-slate-700 text-white text-sm font-bold">Cancelar</button>
+                <button id="btn-confirm-delete-yes" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold">Sim, Remover</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Feedback (Substitui alert) -->
+    <div id="toast-box" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-yellow-400 text-slate-950 font-extrabold px-6 py-3 rounded-2xl shadow-2xl border-2 border-white z-50 transition-all">
+        Mensagem aqui!
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Configuração Oficial do Firebase (Missão Fluência)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'missao-fluencia-1ano';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            apiKey: "AIzaSyDjZ82_IGXoCxwd-MOFJ1-JW8CWCMAJ_Mg",
+            authDomain: "missao-fluencia.firebaseapp.com",
+            projectId: "missao-fluencia",
+            storageBucket: "missao-fluencia.firebasestorage.app",
+            messagingSenderId: "898439623399",
+            appId: "1:898439623399:web:5f8e5e4586ac42fa12e842",
+            measurementId: "G-1YY32S5CH8"
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+// ... existing code ... -->
